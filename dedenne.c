@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <errno.h>
 
 
 void bootScreen();
@@ -348,4 +349,5 @@ int main() {
     bootScreen();
     accessMenu();
     return 0;
+
 }
