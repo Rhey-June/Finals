@@ -75,7 +75,7 @@ void registerPage(){
         perror("File Open Unsuccessfully");
         exit(EXIT_FAILURE);
     }
-
+    else{
     char username[50], password[50];
 
     printf("\n============ REGISTRATION PAGE ============\n");
@@ -91,8 +91,8 @@ void registerPage(){
 
     printf("\nRegistration successful!.\n\n");
     citizenPage(username);
+    }
 }
-
 // Login
 int loginPage(char loggedUser[], char role[]) {
     FILE *usersDB = fopen("usersDB.txt", "r");
@@ -100,7 +100,7 @@ int loginPage(char loggedUser[], char role[]) {
         perror("File Open Unsuccessfully");
         return 0;
     }
-
+    else{
     char username[50], password[50];
     char fileUser[50], filePass[50], fileRole[50];
     char line[200];
@@ -126,14 +126,12 @@ int loginPage(char loggedUser[], char role[]) {
             break;
         }
     }
-
     fclose(usersDB);
-
     if (!found) {
         printf("Invalid username or password\n");
     }
-
     return found;
+    }   
 }
 
 // Citizen page
@@ -169,7 +167,7 @@ void submitComplaint(char username[]){
         perror("File Open Unsuccessfully");
         exit(EXIT_FAILURE);
     }
-
+    else{
     int type = typeofComplaint();
     char desc[500];
 
@@ -182,6 +180,7 @@ void submitComplaint(char username[]){
 
     fclose(complaintsDB);
     printf("\nYour complaint has been submitted successfully!\n\n");
+    }
 }
 
 // Choose complaint type
@@ -217,7 +216,7 @@ void viewBulletinBoard(){
         exit(EXIT_FAILURE);
         return;
     }
-
+    else{
     printf("\n=================================================================================================================\n");
     printf("                                           BULLETIN BOARD                                                        \n");
     printf("=================================================================================================================\n");
@@ -236,6 +235,7 @@ void viewBulletinBoard(){
     fclose(complaintsDB);
 
     printf("=================================================================================================================\n\n");
+    }
 }
 
 
@@ -269,7 +269,7 @@ void governmentRespondToAppeal() {
         perror("File Open Unsuccessfully");
         return; 
     }
-
+    else{
     char lines[100][1024]; 
     int count = 0;
 
@@ -325,7 +325,7 @@ void governmentRespondToAppeal() {
         exit(EXIT_FAILURE);
         return;
     }
-
+    else{
     for (int i = 0; i < count; i++) {
         if (i == choice - 1) { 
             char *pos = strstr(lines[i], "Response: Pending");
@@ -337,17 +337,15 @@ void governmentRespondToAppeal() {
         }
         fputs(lines[i], temp);
     }
-
-    fclose(temp);
-
-    remove("complaintsDB.txt");
-    rename("complaint_temp.txt", "complaintsDB.txt");
-
-    printf("\nResponse submitted successfully!\n\n");
+        fclose(temp);
+        remove("complaintsDB.txt");
+        rename("complaint_temp.txt", "complaintsDB.txt");
+        printf("\nResponse submitted successfully!\n\n");
+        }
+    }
 }
 int main() {
     bootScreen();
     accessMenu();
     return 0;
-
 }
