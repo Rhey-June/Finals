@@ -1,0 +1,2 @@
+User: Rhey | Type: 2 | Description: YOLO | Response: yeah
+User: Bang | Type: 3 | Description: Hugas bas dalan ya | Response: hell nah
